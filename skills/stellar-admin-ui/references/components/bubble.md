@@ -1,0 +1,159 @@
+---
+component: Bubble
+tags: [sa-bubble, sa-bubble-content, sa-bubble-content-button, sa-bubble-content-link, sa-bubble-group, sa-bubble-reactions]
+generated: true
+---
+
+# Bubble
+
+## Tags
+
+| Tag | Description |
+|-----|-------------|
+| `<sa-bubble>` | Renders a message in a conversation, with its content and any reactions. |
+| `<sa-bubble-content>` | Renders the framed content of a bubble, which holds the message text. |
+| `<sa-bubble-content-button>` | Renders the content of a bubble as a button, so the whole bubble can be clicked. |
+| `<sa-bubble-content-link>` | Renders the content of a bubble as a link, so the whole bubble can be clicked. |
+| `<sa-bubble-group>` | Renders a stack of consecutive bubbles from the same sender. |
+| `<sa-bubble-reactions>` | Renders a row of emoji reactions or small actions on an edge of a bubble. |
+
+## Attributes
+
+### `<sa-bubble>`
+
+| Attribute | Type | Default | Values |
+|-----------|------|---------|--------|
+| `align` | `BubbleAlign` | `Start` | `Start`, `End` |
+| `variant` | `BubbleVariant` | `Default` | `Default`, `Secondary`, `Muted`, `Tinted`, `Outline`, `Ghost`, `Destructive` |
+
+> In Razor, enum values are written fully-qualified, e.g. `variant="ButtonVariant.Outline"`.
+
+### `<sa-bubble-content-link>`
+
+Accepts standard ASP.NET Core `asp-*` routing attributes (see [conventions](../conventions.md)).
+
+### `<sa-bubble-reactions>`
+
+| Attribute | Type | Default | Values |
+|-----------|------|---------|--------|
+| `align` | `BubbleReactionsAlign` | `End` | `Start`, `End` |
+| `side` | `BubbleReactionsSide` | `Bottom` | `Top`, `Bottom` |
+
+## Examples
+
+*From `Pages/Bubble/_Intro.cshtml`*
+
+```razor
+<sa-bubble-group class="w-full">
+    <sa-bubble variant="BubbleVariant.Secondary">
+        <sa-bubble-content>
+            Morning! Your Kyoto itinerary is ready — 12 to 19 April.
+        </sa-bubble-content>
+    </sa-bubble>
+    <sa-bubble align="BubbleAlign.End">
+        <sa-bubble-content>
+            That's great. Does it still include the Arashiyama day trip?
+        </sa-bubble-content>
+    </sa-bubble>
+    <sa-bubble variant="BubbleVariant.Secondary">
+        <sa-bubble-content>
+            It does — the bamboo grove in the morning, then the Sagano railway at 14:00.
+        </sa-bubble-content>
+    </sa-bubble>
+</sa-bubble-group>
+```
+
+*From `Pages/Bubble/_Group.cshtml`*
+
+```razor
+<sa-bubble-group>
+    <sa-bubble variant="BubbleVariant.Secondary">
+        <sa-bubble-content>Your e-tickets are attached to the itinerary.</sa-bubble-content>
+    </sa-bubble>
+    <sa-bubble variant="BubbleVariant.Secondary">
+        <sa-bubble-content>Check-in opens 24 hours before departure.</sa-bubble-content>
+    </sa-bubble>
+    <sa-bubble variant="BubbleVariant.Secondary">
+        <sa-bubble-content>Let me know if you'd like seats together.</sa-bubble-content>
+    </sa-bubble>
+</sa-bubble-group>
+<sa-bubble-group>
+    <sa-bubble align="BubbleAlign.End">
+        <sa-bubble-content>Yes please — two seats by the window.</sa-bubble-content>
+    </sa-bubble>
+    <sa-bubble align="BubbleAlign.End">
+        <sa-bubble-content>And a vegetarian meal for both of us.</sa-bubble-content>
+    </sa-bubble>
+</sa-bubble-group>
+```
+
+*From `Pages/Bubble/_Reactions.cshtml`*
+
+```razor
+<sa-bubble variant="BubbleVariant.Secondary">
+    <sa-bubble-content>
+        Upgraded you both to a garden-view room in Kyoto.
+    </sa-bubble-content>
+    <sa-bubble-reactions role="img" aria-label="Reactions: thumbs up, party popper">
+        <span>&#128077;</span>
+        <span>&#127881;</span>
+    </sa-bubble-reactions>
+</sa-bubble>
+<sa-bubble variant="BubbleVariant.Secondary">
+    <sa-bubble-content>
+        The Sagano railway tickets are confirmed.
+    </sa-bubble-content>
+    <sa-bubble-reactions side="BubbleReactionsSide.Top" align="BubbleReactionsAlign.Start"
+                         role="img" aria-label="Reactions: steam train">
+        <span>&#128646;</span>
+    </sa-bubble-reactions>
+</sa-bubble>
+<sa-bubble align="BubbleAlign.End">
+    <sa-bubble-content>
+        Booked — see you in April.
+    </sa-bubble-content>
+    <sa-bubble-reactions align="BubbleReactionsAlign.Start" role="img" aria-label="Reactions: red heart">
+        <span>&#10084;&#65039;</span>
+    </sa-bubble-reactions>
+</sa-bubble>
+```
+
+*From `Pages/Bubble/_Link.cshtml`*
+
+```razor
+<sa-bubble align="BubbleAlign.End">
+    <sa-bubble-content>
+        Could you send me the travel documents?
+    </sa-bubble-content>
+</sa-bubble>
+<sa-bubble variant="BubbleVariant.Secondary">
+    <sa-bubble-content>
+        All three are ready:
+    </sa-bubble-content>
+</sa-bubble>
+<sa-bubble variant="BubbleVariant.Outline">
+    <sa-bubble-content-link asp-page="/Booking/Document" asp-route-id="e-ticket">
+        E-ticket — Cape Town to Osaka
+    </sa-bubble-content-link>
+</sa-bubble>
+<sa-bubble variant="BubbleVariant.Outline">
+    <sa-bubble-content-link asp-page="/Booking/Document" asp-route-id="hotel-voucher">
+        Hotel voucher — Kyoto, 12 to 19 April
+    </sa-bubble-content-link>
+</sa-bubble>
+<sa-bubble variant="BubbleVariant.Outline">
+    <sa-bubble-content-link asp-page="/Booking/Document" asp-route-id="transfer">
+        Airport transfer confirmation
+    </sa-bubble-content-link>
+</sa-bubble>
+<sa-bubble variant="BubbleVariant.Secondary">
+    <sa-bubble-content>
+        Worth a read before you fly:
+    </sa-bubble-content>
+</sa-bubble>
+<sa-bubble variant="BubbleVariant.Outline">
+    <sa-bubble-content-link href="https://www.japan.travel/" target="_blank" rel="noopener noreferrer">
+        Japan entry requirements
+    </sa-bubble-content-link>
+</sa-bubble>
+```

@@ -1,0 +1,36 @@
+---
+component: Label
+tags: [sa-label]
+generated: true
+---
+
+# Label
+
+Renders a label for a form control.
+
+## Attributes
+
+| Attribute | Type | Default | Values |
+|-----------|------|---------|--------|
+| `asp-for` | `ModelExpression` | — | — |
+
+## Examples
+
+*From `Pages/Label/_WithField.cshtml`*
+
+```razor
+<sa-field>
+    <sa-field-label for="label-with-field-email">Email</sa-field-label>
+    <sa-input type="email" id="label-with-field-email" placeholder="ibn@voyager.travel"/>
+    <sa-field-description>We only use this address for booking confirmations.</sa-field-description>
+</sa-field>
+```
+
+*From `Pages/Label/_ModelBinding.cshtml`*
+
+```razor
+<div class="grid gap-2">
+    <sa-label asp-for="TravellerName"/>
+    <sa-input asp-for="TravellerName" wrap-in-field="false"/>
+</div>
+```

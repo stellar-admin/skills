@@ -1,0 +1,341 @@
+---
+component: Attachment
+tags: [sa-attachment, sa-attachment-action, sa-attachment-actions, sa-attachment-content, sa-attachment-description, sa-attachment-group, sa-attachment-media, sa-attachment-title, sa-attachment-trigger-button, sa-attachment-trigger-link]
+generated: true
+---
+
+# Attachment
+
+## Tags
+
+| Tag | Description |
+|-----|-------------|
+| `<sa-attachment>` | Renders a file with its media, details, upload state and actions. |
+| `<sa-attachment-action>` | Renders a button that acts on an attachment, such as removing or retrying it. |
+| `<sa-attachment-actions>` | Renders the area of an attachment that holds its action buttons. |
+| `<sa-attachment-content>` | Renders the area of an attachment that holds its title and description. |
+| `<sa-attachment-description>` | Renders the description of an attachment, such as its file type, size or upload status. |
+| `<sa-attachment-group>` | Renders a row of attachments that scrolls horizontally and snaps each one into view. |
+| `<sa-attachment-media>` | Renders the media of an attachment, such as a file type icon or a thumbnail. |
+| `<sa-attachment-title>` | Renders the name of an attachment, shortened to fit. |
+| `<sa-attachment-trigger-button>` | Renders a button that makes the whole attachment clickable. |
+| `<sa-attachment-trigger-link>` | Renders a link that makes the whole attachment clickable. |
+
+## Attributes
+
+### `<sa-attachment>`
+
+| Attribute | Type | Default | Values |
+|-----------|------|---------|--------|
+| `orientation` | `AttachmentOrientation` | `Horizontal` | `Horizontal`, `Vertical` |
+| `size` | `AttachmentSize` | `Default` | `Default`, `ExtraSmall`, `Small` |
+| `state` | `AttachmentState` | `Done` | `Idle`, `Uploading`, `Processing`, `Error`, `Done` |
+
+> In Razor, enum values are written fully-qualified, e.g. `variant="ButtonVariant.Outline"`.
+
+### `<sa-attachment-action>`
+
+| Attribute | Type | Default | Values |
+|-----------|------|---------|--------|
+| `size` | `ButtonSize` | `IconExtraSmall` | `Default`, `ExtraSmall`, `Small`, `Large`, `Icon`, `IconExtraSmall`, `IconSmall`, `IconLarge` |
+| `variant` | `ButtonVariant` | `Ghost` | `Default`, `Destructive`, `Outline`, `Secondary`, `Ghost`, `Link`, `OutlineDestructive` |
+
+### `<sa-attachment-media>`
+
+| Attribute | Type | Default | Values |
+|-----------|------|---------|--------|
+| `variant` | `AttachmentMediaVariant` | `Icon` | `Icon`, `Image` |
+
+### `<sa-attachment-trigger-link>`
+
+Accepts standard ASP.NET Core `asp-*` routing attributes (see [conventions](../conventions.md)).
+
+## Examples
+
+*From `Pages/Attachment/_Intro.cshtml`*
+
+```razor
+<div class="flex flex-col gap-3">
+    <div class="flex flex-wrap gap-3">
+        <sa-attachment orientation="AttachmentOrientation.Vertical">
+            <sa-attachment-media variant="AttachmentMediaVariant.Image">
+                <img src="/gradients/gradient-1.jpg" alt="Sunrise over the Arashiyama bamboo grove"/>
+            </sa-attachment-media>
+            <sa-attachment-content>
+                <sa-attachment-title>arashiyama-grove.jpg</sa-attachment-title>
+                <sa-attachment-description>JPG · 1.8 MB</sa-attachment-description>
+            </sa-attachment-content>
+        </sa-attachment>
+        <sa-attachment orientation="AttachmentOrientation.Vertical">
+            <sa-attachment-media variant="AttachmentMediaVariant.Image">
+                <img src="/avatars/avatar-1.jpg" alt="Priya Raman at the Fushimi Inari shrine"/>
+            </sa-attachment-media>
+            <sa-attachment-content>
+                <sa-attachment-title>priya-at-fushimi.jpg</sa-attachment-title>
+                <sa-attachment-description>JPG · 1.1 MB</sa-attachment-description>
+            </sa-attachment-content>
+        </sa-attachment>
+        <sa-attachment orientation="AttachmentOrientation.Vertical">
+            <sa-attachment-media variant="AttachmentMediaVariant.Image">
+                <img src="/avatars/avatar-3.jpg" alt="Mika Tanaka in the Gion district"/>
+            </sa-attachment-media>
+            <sa-attachment-content>
+                <sa-attachment-title>mika-at-gion.jpg</sa-attachment-title>
+                <sa-attachment-description>JPG · 940 KB</sa-attachment-description>
+            </sa-attachment-content>
+        </sa-attachment>
+    </div>
+    <sa-attachment state="AttachmentState.Uploading" class="w-full">
+        <sa-attachment-media>
+            <sa-spinner/>
+        </sa-attachment-media>
+        <sa-attachment-content>
+            <sa-attachment-title>hotel-invoice.pdf</sa-attachment-title>
+            <sa-attachment-description>Uploading · 64%</sa-attachment-description>
+        </sa-attachment-content>
+        <sa-attachment-actions>
+            <sa-attachment-action aria-label="Cancel uploading hotel-invoice.pdf">
+                <sa-icon name="x"/>
+            </sa-attachment-action>
+        </sa-attachment-actions>
+    </sa-attachment>
+    <sa-attachment class="w-full">
+        <sa-attachment-media>
+            <sa-icon name="file-text"/>
+        </sa-attachment-media>
+        <sa-attachment-content>
+            <sa-attachment-title>kyoto-itinerary.pdf</sa-attachment-title>
+            <sa-attachment-description>PDF · 2.4 MB</sa-attachment-description>
+        </sa-attachment-content>
+        <sa-attachment-actions>
+            <sa-attachment-action aria-label="Remove kyoto-itinerary.pdf">
+                <sa-icon name="x"/>
+            </sa-attachment-action>
+        </sa-attachment-actions>
+    </sa-attachment>
+</div>
+```
+
+*From `Pages/Attachment/_States.cshtml`*
+
+```razor
+<div class="flex flex-col gap-3">
+    <sa-attachment state="AttachmentState.Idle">
+        <sa-attachment-media>
+            <sa-icon name="upload"/>
+        </sa-attachment-media>
+        <sa-attachment-content>
+            <sa-attachment-title>Attach a travel document</sa-attachment-title>
+            <sa-attachment-description>PDF, JPG or PNG up to 10 MB</sa-attachment-description>
+        </sa-attachment-content>
+    </sa-attachment>
+    <sa-attachment state="AttachmentState.Uploading">
+        <sa-attachment-media>
+            <sa-spinner/>
+        </sa-attachment-media>
+        <sa-attachment-content>
+            <sa-attachment-title>flight-confirmation.pdf</sa-attachment-title>
+            <sa-attachment-description>Uploading · 64%</sa-attachment-description>
+        </sa-attachment-content>
+        <sa-attachment-actions>
+            <sa-attachment-action aria-label="Cancel uploading flight-confirmation.pdf">
+                <sa-icon name="x"/>
+            </sa-attachment-action>
+        </sa-attachment-actions>
+    </sa-attachment>
+    <sa-attachment state="AttachmentState.Processing">
+        <sa-attachment-media>
+            <sa-icon name="id-card"/>
+        </sa-attachment-media>
+        <sa-attachment-content>
+            <sa-attachment-title>passport-priya.jpg</sa-attachment-title>
+            <sa-attachment-description>Checking the expiry date</sa-attachment-description>
+        </sa-attachment-content>
+    </sa-attachment>
+    <sa-attachment state="AttachmentState.Error">
+        <sa-attachment-media>
+            <sa-icon name="circle-alert"/>
+        </sa-attachment-media>
+        <sa-attachment-content>
+            <sa-attachment-title>hotel-invoice.pdf</sa-attachment-title>
+            <sa-attachment-description>Upload failed — the file is over 10 MB</sa-attachment-description>
+        </sa-attachment-content>
+        <sa-attachment-actions>
+            <sa-attachment-action aria-label="Retry uploading hotel-invoice.pdf">
+                <sa-icon name="rotate-cw"/>
+            </sa-attachment-action>
+        </sa-attachment-actions>
+    </sa-attachment>
+    <sa-attachment state="AttachmentState.Done">
+        <sa-attachment-media>
+            <sa-icon name="file-text"/>
+        </sa-attachment-media>
+        <sa-attachment-content>
+            <sa-attachment-title>kyoto-itinerary.pdf</sa-attachment-title>
+            <sa-attachment-description>PDF · 2.4 MB</sa-attachment-description>
+        </sa-attachment-content>
+        <sa-attachment-actions>
+            <sa-attachment-action aria-label="Remove kyoto-itinerary.pdf">
+                <sa-icon name="x"/>
+            </sa-attachment-action>
+        </sa-attachment-actions>
+    </sa-attachment>
+</div>
+```
+
+*From `Pages/Attachment/_Image.cshtml`*
+
+```razor
+<div class="flex flex-wrap gap-3">
+    <sa-attachment orientation="AttachmentOrientation.Vertical">
+        <sa-attachment-media variant="AttachmentMediaVariant.Image">
+            <img src="/gradients/gradient-1.jpg" alt="Sunrise over the Arashiyama bamboo grove"/>
+        </sa-attachment-media>
+        <sa-attachment-content>
+            <sa-attachment-title>arashiyama-grove.jpg</sa-attachment-title>
+            <sa-attachment-description>1.8 MB</sa-attachment-description>
+        </sa-attachment-content>
+        <sa-attachment-actions>
+            <sa-attachment-action aria-label="Remove arashiyama-grove.jpg">
+                <sa-icon name="x"/>
+            </sa-attachment-action>
+        </sa-attachment-actions>
+    </sa-attachment>
+    <sa-attachment orientation="AttachmentOrientation.Vertical">
+        <sa-attachment-media variant="AttachmentMediaVariant.Image">
+            <img src="/avatars/avatar-1.jpg" alt="Priya Raman at the Fushimi Inari shrine"/>
+        </sa-attachment-media>
+        <sa-attachment-content>
+            <sa-attachment-title>priya-at-fushimi.jpg</sa-attachment-title>
+            <sa-attachment-description>640 KB</sa-attachment-description>
+        </sa-attachment-content>
+        <sa-attachment-actions>
+            <sa-attachment-action aria-label="Remove priya-at-fushimi.jpg">
+                <sa-icon name="x"/>
+            </sa-attachment-action>
+        </sa-attachment-actions>
+    </sa-attachment>
+    <sa-attachment orientation="AttachmentOrientation.Vertical">
+        <sa-attachment-media variant="AttachmentMediaVariant.Image">
+            <img src="/avatars/avatar-2.jpg" alt="Arjun Raman in the Gion district"/>
+        </sa-attachment-media>
+        <sa-attachment-content>
+            <sa-attachment-title>arjun-at-gion.jpg</sa-attachment-title>
+            <sa-attachment-description>612 KB</sa-attachment-description>
+        </sa-attachment-content>
+        <sa-attachment-actions>
+            <sa-attachment-action aria-label="Remove arjun-at-gion.jpg">
+                <sa-icon name="x"/>
+            </sa-attachment-action>
+        </sa-attachment-actions>
+    </sa-attachment>
+</div>
+```
+
+*From `Pages/Attachment/_Group.cshtml`*
+
+```razor
+<sa-attachment-group tabindex="0" role="group" aria-label="Documents for the Kyoto trip">
+    <sa-attachment orientation="AttachmentOrientation.Vertical">
+        <sa-attachment-media variant="AttachmentMediaVariant.Image">
+            <img src="/gradients/gradient-1.jpg" alt="Sunrise over the Arashiyama bamboo grove"/>
+        </sa-attachment-media>
+        <sa-attachment-content>
+            <sa-attachment-title>arashiyama-grove.jpg</sa-attachment-title>
+            <sa-attachment-description>1.8 MB</sa-attachment-description>
+        </sa-attachment-content>
+    </sa-attachment>
+    <sa-attachment orientation="AttachmentOrientation.Vertical">
+        <sa-attachment-media>
+            <sa-icon name="file-text"/>
+        </sa-attachment-media>
+        <sa-attachment-content>
+            <sa-attachment-title>kyoto-itinerary.pdf</sa-attachment-title>
+            <sa-attachment-description>2.4 MB</sa-attachment-description>
+        </sa-attachment-content>
+    </sa-attachment>
+    <sa-attachment orientation="AttachmentOrientation.Vertical">
+        <sa-attachment-media>
+            <sa-icon name="plane"/>
+        </sa-attachment-media>
+        <sa-attachment-content>
+            <sa-attachment-title>flight-confirmation.pdf</sa-attachment-title>
+            <sa-attachment-description>180 KB</sa-attachment-description>
+        </sa-attachment-content>
+    </sa-attachment>
+    <sa-attachment orientation="AttachmentOrientation.Vertical">
+        <sa-attachment-media variant="AttachmentMediaVariant.Image">
+            <img src="/avatars/avatar-1.jpg" alt="Priya Raman at the Fushimi Inari shrine"/>
+        </sa-attachment-media>
+        <sa-attachment-content>
+            <sa-attachment-title>priya-at-fushimi.jpg</sa-attachment-title>
+            <sa-attachment-description>640 KB</sa-attachment-description>
+        </sa-attachment-content>
+    </sa-attachment>
+    <sa-attachment orientation="AttachmentOrientation.Vertical">
+        <sa-attachment-media>
+            <sa-icon name="receipt"/>
+        </sa-attachment-media>
+        <sa-attachment-content>
+            <sa-attachment-title>hotel-invoice.pdf</sa-attachment-title>
+            <sa-attachment-description>96 KB</sa-attachment-description>
+        </sa-attachment-content>
+    </sa-attachment>
+</sa-attachment-group>
+```
+
+*From `Pages/Attachment/_Trigger.cshtml`*
+
+```razor
+<div class="flex flex-col gap-3">
+    <sa-attachment>
+        <sa-attachment-media>
+            <sa-icon name="file-text"/>
+        </sa-attachment-media>
+        <sa-attachment-content>
+            <sa-attachment-title>kyoto-itinerary.pdf</sa-attachment-title>
+            <sa-attachment-description>PDF · 2.4 MB</sa-attachment-description>
+        </sa-attachment-content>
+        <sa-attachment-actions>
+            <sa-attachment-action aria-label="Remove kyoto-itinerary.pdf">
+                <sa-icon name="x"/>
+            </sa-attachment-action>
+        </sa-attachment-actions>
+        <sa-dialog-trigger for="--attachment-preview">
+            <sa-attachment-trigger-button aria-label="Preview kyoto-itinerary.pdf"/>
+        </sa-dialog-trigger>
+    </sa-attachment>
+    <sa-attachment>
+        <sa-attachment-media>
+            <sa-icon name="plane"/>
+        </sa-attachment-media>
+        <sa-attachment-content>
+            <sa-attachment-title>flight-confirmation.pdf</sa-attachment-title>
+            <sa-attachment-description>PDF · 180 KB</sa-attachment-description>
+        </sa-attachment-content>
+        <sa-attachment-actions>
+            <sa-attachment-action aria-label="Remove flight-confirmation.pdf">
+                <sa-icon name="x"/>
+            </sa-attachment-action>
+        </sa-attachment-actions>
+        <sa-attachment-trigger-link href="/gradients/gradient-1.jpg"
+                                    aria-label="Download flight-confirmation.pdf"/>
+    </sa-attachment>
+</div>
+<sa-dialog id="--attachment-preview">
+    <sa-dialog-content>
+        <sa-dialog-header>
+            <sa-dialog-title>kyoto-itinerary.pdf</sa-dialog-title>
+            <sa-dialog-description>12 to 19 April · 2 travellers · PDF · 2.4 MB</sa-dialog-description>
+        </sa-dialog-header>
+        <img src="/gradients/gradient-1.jpg" alt="First page of the Kyoto itinerary" class="w-full rounded-md"/>
+        <sa-dialog-footer>
+            <sa-dialog-close>
+                <sa-button variant="ButtonVariant.Outline">
+                    Close
+                </sa-button>
+            </sa-dialog-close>
+        </sa-dialog-footer>
+    </sa-dialog-content>
+</sa-dialog>
+```

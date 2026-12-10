@@ -1,0 +1,34 @@
+---
+component: Spinner
+tags: [sa-spinner]
+generated: true
+---
+
+# Spinner
+
+Renders a spinning icon that shows that something is loading.
+
+## Example
+
+*From `Pages/Spinner/_InButtons.cshtml`*
+
+```razor
+<div class="flex flex-wrap items-center gap-4">
+    <sa-button>
+        <sa-spinner/>
+        Submit
+    </sa-button>
+    <sa-button disabled>
+        <sa-spinner/>
+        Disabled
+    </sa-button>
+    <sa-button variant="ButtonVariant.Outline" disabled>
+        <sa-spinner/>
+        Outline
+    </sa-button>
+    <sa-button variant="ButtonVariant.Outline" size="ButtonSize.Icon" disabled>
+        <sa-spinner/>
+        <span class="sr-only">Loading...</span>
+    </sa-button>
+</div>
+```
