@@ -5,7 +5,7 @@ description: >-
   Configure StellarAdmin admin panels in ASP.NET Core: resources (EF Core or custom data sources), index pages (columns, search, scopes, sorting, paging, row details, cards, switchable data layouts, inline editing), forms (fields, layout, editors, lookups, EF Core form events, displays), view pages, record summaries, widgets, sidebar, branding, environment indicator, authorization, view overrides and configuration problems. Use for AddStellarAdmin, AddEfCoreResource, AddResource or Areas/StellarAdmin. Initial install is stellar-admin-setup, sa-* markup is stellar-admin-ui, and theme files are stellar-admin-theme.
 metadata:
   author: StellarAdmin
-  version: 0.107.0
+  version: 0.108.0
 ---
 
 # Building admin panels with StellarAdmin

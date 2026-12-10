@@ -5,7 +5,7 @@ description: >-
   Install the StellarAdmin admin panel into an ASP.NET Core app for the first time: NuGet packages, AddStellarAdmin, MapStellarAdmin, middleware order and what a working install looks like. Asks before adding starter resources, sign-in protection, branding or a theme. Use when adding StellarAdmin to a project or when a fresh install returns 404 at /stellaradmin, renders unstyled or shows raw sa-* tags. Day-to-day resource configuration, post-install Areas/StellarAdmin overrides and configuration diagnostics belong to the stellar-admin skill.
 metadata:
   author: StellarAdmin
-  version: 0.107.0
+  version: 0.108.0
 ---
 
 # Installing the StellarAdmin admin panel
