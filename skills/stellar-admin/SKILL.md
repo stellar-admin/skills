@@ -5,7 +5,7 @@ description: >-
   Configure StellarAdmin admin panels in ASP.NET Core: resources (EF Core or custom data sources), index pages (columns, search, scopes, sorting, paging, row details, cards, switchable data layouts, inline editing), forms (fields, layout, editors, lookups, EF Core form events, displays), view pages, record summaries, widgets, sidebar, branding, environment indicator, authorization, view overrides and configuration problems. Use for AddStellarAdmin, AddEfCoreResource, AddResource or Areas/StellarAdmin. Initial install is stellar-admin-setup, sa-* markup is stellar-admin-ui, and theme files are stellar-admin-theme.
 metadata:
   author: StellarAdmin
-  version: 0.109.0
+  version: 0.110.0
 ---
 
 # Building admin panels with StellarAdmin
@@ -94,7 +94,7 @@ When `Program.cs` grows, split resources into extension methods under `Admin/` (
 | Namespace | Package | Contains |
 | --- | --- | --- |
 | `StellarAdmin` | StellarAdmin | `AddStellarAdmin`, `MapStellarAdmin`, `StellarAdminLayouts`, `EnvironmentIndicator`, `EnvironmentColor` |
-| `StellarAdmin.EntityFrameworkCore` | StellarAdmin.EntityFrameworkCore | `AddEfCoreResource`, `IEfCoreDataLayoutHandler`, EF `UseItems<TEntity>` |
+| `StellarAdmin.EntityFrameworkCore` | StellarAdmin.EntityFrameworkCore | `AddEfCoreResource`, `IEfCoreDataLayoutHandler`, `EfCoreResourceEvents`, `EfCoreDeleteEvents`, `EfCoreQueryKind`, EF `UseItems<TEntity>` |
 | `StellarAdmin.Resources` | StellarAdmin | Data source/handler interfaces, `IResourceValidator<T>`, `ResourceValidationContext<T>`, `ResourceValidationOperation`, `ResourceOperationResult`, `IRichTextSanitizer`, `InlineRowAfterSave`, `InlineCreatePosition`, `ResourceCard*` |
 | `StellarAdmin.Resources.Editors` / `.Displays` / `.Builders` | StellarAdmin | Editors (`ChoiceItem`, `LookupSource`), displays (`NumberDisplay`, `BadgeDisplay`), builders |
 | `StellarAdmin.Sidebar` | StellarAdmin | `SidebarLinkTarget`, `BrandingLogo`, `UserMenuItem` |
@@ -129,7 +129,7 @@ Say so rather than inventing an API:
 - Form tabs and wizards.
 - Non-image uploads (`ImageEditor`/`RichTextEditor` images only) and automatic cleanup of replaced/removed images.
 - Client-side dynamic `ReadOnly`/`Disabled` (`ReadOnly(predicate)` runs at render time).
-- Save hooks on custom data sources (use a custom handler), or delete/list hooks (EF Core has create/edit [form events](references/forms.md#ef-core-form-events)).
+- Save hooks on custom data sources (use a custom handler). EF Core resources have [query events](references/resources.md#ef-core-query-events), [form events](references/forms.md#ef-core-form-events) and [delete events](references/resources.md#delete).
 - Search/scope predicates for non-EF sources (read `ResourceListRequest.Search` and `Scope`).
 - Displays with handlers in index columns or cards (the column or card value keeps its default display).
 - Localization via `IStringLocalizer` (use `ConfigureResourceLabels`).
