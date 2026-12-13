@@ -5,7 +5,7 @@ description: >-
 license: MIT
 metadata:
   author: StellarAdmin
-  version: 0.110.0
+  version: 0.111.0
 ---
 
 # Creating StellarAdmin themes
