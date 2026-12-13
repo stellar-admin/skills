@@ -5,7 +5,7 @@ description: >-
 license: MIT
 metadata:
   author: StellarAdmin
-  version: 0.111.0
+  version: 0.112.0
 ---
 
 # Building UIs with StellarAdmin.UI
